@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './components/LoginPage';
-import Dashboard from './components/Dashboard';
+import ImageUpload from './components/ImageUpload';
 import './App.css';
 
 // Protected Route bileşeni
@@ -9,10 +9,10 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   return token ? <>{children}</> : <Navigate to="/login" replace />;
 };
 
-// Public Route bileşeni (giriş yapmış kullanıcıları dashboard'a yönlendirir)
+// Public Route bileşeni (giriş yapmış kullanıcıları ana sayfaya yönlendirir)
 const PublicRoute = ({ children }: { children: React.ReactNode }) => {
   const token = localStorage.getItem('token');
-  return token ? <Navigate to="/dashboard" replace /> : <>{children}</>;
+  return token ? <Navigate to="/upload" replace /> : <>{children}</>;
 };
 
 function App() {
@@ -29,10 +29,10 @@ function App() {
             } 
           />
           <Route 
-            path="/dashboard" 
+            path="/upload" 
             element={
               <ProtectedRoute>
-                <Dashboard />
+                <ImageUpload />
               </ProtectedRoute>
             } 
           />

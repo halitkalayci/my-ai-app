@@ -32,7 +32,7 @@ const LoginPage = () => {
       localStorage.setItem('token', response.data.access_token);
       
       // Ana sayfaya yönlendir
-      navigate('/dashboard');
+      navigate('/upload');
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Giriş yapılırken bir hata oluştu');
     } finally {

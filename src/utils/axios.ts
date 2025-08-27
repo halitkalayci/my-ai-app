@@ -25,6 +25,14 @@ api.interceptors.request.use(
 // Response interceptor - 401 hatalarında token'ı temizle ve login'e yönlendir
 api.interceptors.response.use(
   (response) => {
+    // Blob response'ları için header'ları düzgün şekilde işle
+    if (response.data instanceof Blob) {
+      // Header'ları response objesine ekle
+      response.headers = response.headers || {};
+      Object.keys(response.headers).forEach(key => {
+        response.headers[key.toLowerCase()] = response.headers[key];
+      });
+    }
     return response;
   },
   (error) => {
