@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { Upload, Image, Download, RotateCcw } from 'lucide-react';
+import { Upload, Image, Download, RotateCcw, User, LogOut, ChevronDown } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import api from '../utils/axios';
 import './ImageUpload.css';
 
@@ -15,7 +16,9 @@ const ImageUpload = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [detectionResult, setDetectionResult] = useState<DetectionResponse | null>(null);
+  const [showUserMenu, setShowUserMenu] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
 
   // Component unmount olduğunda blob URL'lerini temizle
   useEffect(() => {
@@ -25,6 +28,24 @@ const ImageUpload = () => {
       }
     };
   }, [resultImage]);
+
+  // Click outside handler for user menu
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (!target.closest('.user-menu-container')) {
+        setShowUserMenu(false);
+      }
+    };
+
+    if (showUserMenu) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showUserMenu]);
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -125,11 +146,47 @@ const ImageUpload = () => {
     }
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    navigate('/login');
+  };
+
+  const toggleUserMenu = () => {
+    setShowUserMenu(!showUserMenu);
+  };
+
   return (
     <div className="image-upload-container">
+      {/* Header */}
+      <header className="app-header">
+        <div className="header-content">
+          <div className="logo">
+            <h1>Plaka Tanıma Sistemi</h1>
+          </div>
+          <div className="user-menu-container">
+            <button 
+              className="user-menu-button"
+              onClick={toggleUserMenu}
+            >
+              <User size={20} />
+              <span>Kullanıcı</span>
+              <ChevronDown size={16} />
+            </button>
+            {showUserMenu && (
+              <div className="user-dropdown">
+                <button onClick={handleLogout} className="logout-button">
+                  <LogOut size={16} />
+                  Çıkış Yap
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
       <div className="upload-card">
         <div className="upload-header">
-          <h1>Plaka Tanıma Sistemi</h1>
+          <h2>Resim Yükleme</h2>
           <p>Resim yükleyin ve plaka tanıma işlemini başlatın</p>
         </div>
 

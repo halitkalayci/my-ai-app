@@ -1,12 +1,104 @@
 .image-upload-container {
   min-height: 100vh;
   width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo h1 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #667eea;
+}
+
+.user-menu-container {
+  position: relative;
+}
+
+.user-menu-button {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
-  box-sizing: border-box;
+  gap: 8px;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.user-menu-button:hover {
+  background: #e9ecef;
+  border-color: #667eea;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 8px;
+  margin-top: 4px;
+  min-width: 150px;
+  z-index: 1000;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #dc3545;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background: #fee;
+  color: #c82333;
 }
 
 .upload-card {
@@ -17,8 +109,9 @@
   width: 100%;
   max-width: 800px;
   animation: slideUp 0.6s ease-out;
-  max-height: 90vh;
+  max-height: calc(90vh - 80px);
   overflow-y: auto;
+  margin: 20px auto;
 }
 
 @keyframes slideUp {
@@ -287,13 +380,23 @@
 
 /* Responsive tasarım */
 @media (max-width: 768px) {
-  .image-upload-container {
-    padding: 10px;
+  .header-content {
+    padding: 0 1rem;
+  }
+  
+  .logo h1 {
+    font-size: 20px;
+  }
+  
+  .user-menu-button {
+    padding: 8px 12px;
+    font-size: 12px;
   }
   
   .upload-card {
     padding: 20px;
-    max-height: 95vh;
+    max-height: calc(95vh - 80px);
+    margin: 10px;
   }
   
   .upload-header h1 {
